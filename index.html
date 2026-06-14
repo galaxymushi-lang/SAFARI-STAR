@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safari Stars English</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <div class="brand-lockup">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>Safari Stars</strong>
+            <span>English Adventure</span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Login / Ingia</p>
+          <h1>Start your English safari.</h1>
+          <p>Unda akaunti ya mtoto, mzazi, au mwalimu. Progress itahifadhiwa kwenye browser hii.</p>
+        </div>
+        <form class="login-form" id="loginForm">
+          <label>
+            Name / Jina
+            <input id="loginName" name="name" autocomplete="name" required minlength="2" placeholder="Asha" />
+          </label>
+          <label>
+            Role / Nafasi
+            <select id="loginRole" name="role">
+              <option value="child">Child / Mtoto</option>
+              <option value="parent">Parent / Mzazi</option>
+              <option value="teacher">Teacher / Mwalimu</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Enter App</button>
+        </form>
+        <div class="saved-users" id="savedUsers"></div>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="left-panel">
+        <div class="brand-lockup" aria-label="Safari Stars English">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>Safari Stars</strong>
+            <span>English Adventure</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-button is-active" data-view="map" title="Adventure map">
+            <span>Map</span>
+          </button>
+          <button class="nav-button" data-view="practice" title="Practice zone">
+            <span>Practice</span>
+          </button>
+          <button class="nav-button" data-view="vocab" title="Vocabulary notebook">
+            <span>Words</span>
+          </button>
+          <button class="nav-button" data-view="parent" title="Parent and teacher report">
+            <span>Report</span>
+          </button>
+        </nav>
+
+        <section class="profile-card">
+          <div class="avatar">A</div>
+          <div>
+            <strong id="learnerName">Asha</strong>
+            <span><b id="roleLabel">Child</b> - Level <b id="profileLevel">1</b></span>
+          </div>
+        </section>
+        <button class="nav-button logout-button" id="logoutButton">Logout</button>
+      </aside>
+
+      <main class="phone-stage" aria-live="polite">
+        <header class="top-bar">
+          <div class="stat-chip flame" title="Daily streak">Moto <b id="streakValue">1</b></div>
+          <div class="stat-chip coin" title="Stars">Stars <b id="starsValue">30</b></div>
+          <div class="stat-chip energy" title="Energy">Energy <b id="energyValue">8</b></div>
+          <button class="stat-chip account-chip" id="topLogoutButton" title="Switch account">Account</button>
+        </header>
+
+        <section class="hero-band">
+          <div>
+            <p class="eyebrow">Karibu, explorer!</p>
+            <h1>Learn English on a Tanzanian adventure.</h1>
+            <p>Chagua lesson, jibu maswali, earn stars, and unlock the next safari stop.</p>
+          </div>
+          <div class="mascot-wrap" aria-label="Kito the comet mascot">
+            <div class="mascot" id="mascotFace">
+              <span class="mascot-eye left"></span>
+              <span class="mascot-eye right"></span>
+              <span class="mascot-smile"></span>
+            </div>
+            <div class="speech-bubble" id="mascotMessage">Twende! Pick a lesson.</div>
+          </div>
+        </section>
+
+        <section id="mapView" class="view is-visible">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Adventure Map</p>
+              <h2>Njia ya Kujifunza</h2>
+            </div>
+            <button class="small-action" id="resetProgress">Reset</button>
+          </div>
+          <div class="lesson-path" id="lessonPath"></div>
+        </section>
+
+        <section id="practiceView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Practice Zone</p>
+              <h2>Rudia Ulichojifunza</h2>
+            </div>
+          </div>
+          <div class="practice-grid">
+            <button class="practice-card" data-practice="mistakes">
+              <strong>Mistake Review</strong>
+              <span>Rudia majibu yaliyokosewa.</span>
+            </button>
+            <button class="practice-card" data-practice="listen">
+              <strong>Listening</strong>
+              <span>Sikiliza na chagua jibu.</span>
+            </button>
+            <button class="practice-card" data-practice="speak">
+              <strong>Speaking</strong>
+              <span>Practice saying words aloud.</span>
+            </button>
+            <button class="practice-card" data-practice="mixed">
+              <strong>Quick Revision</strong>
+              <span>Maswali mafupi ya haraka.</span>
+            </button>
+          </div>
+          <div class="daily-card">
+            <h3>Daily Quests</h3>
+            <ul id="questList"></ul>
+          </div>
+        </section>
+
+        <section id="vocabView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Daftari la Maneno</p>
+              <h2>Vocabulary Notebook</h2>
+            </div>
+          </div>
+          <div class="word-list" id="wordList"></div>
+        </section>
+
+        <section id="parentView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Parent / Teacher</p>
+              <h2>Progress Report</h2>
+            </div>
+          </div>
+          <div class="report-grid">
+            <div class="report-card">
+              <span>Lessons Done</span>
+              <strong id="reportLessons">0</strong>
+            </div>
+            <div class="report-card">
+              <span>Words Learned</span>
+              <strong id="reportWords">0</strong>
+            </div>
+            <div class="report-card">
+              <span>Correct Answers</span>
+              <strong id="reportCorrect">0</strong>
+            </div>
+            <div class="report-card">
+              <span>Needs Practice</span>
+              <strong id="reportWeak">0</strong>
+            </div>
+          </div>
+          <div class="daily-card">
+            <h3>Teacher Assignment</h3>
+            <p>Recommended next: <b id="recommendedLesson">Greetings</b>. Spend 10 minutes on listening and word matching.</p>
+          </div>
+          <div class="daily-card">
+            <h3>Classroom Learners</h3>
+            <div class="student-list" id="studentList"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="right-panel">
+        <section class="daily-card">
+          <h3>League</h3>
+          <ol class="league-list" id="leagueList"></ol>
+        </section>
+        <section class="daily-card">
+          <h3>Badges</h3>
+          <div class="badge-row" id="badgeRow"></div>
+        </section>
+      </aside>
+    </div>
+
+    <dialog id="lessonDialog" class="lesson-dialog">
+      <div class="lesson-modal">
+        <header class="lesson-header">
+          <div>
+            <p class="eyebrow" id="lessonUnit">Unit</p>
+            <h2 id="lessonTitle">Lesson</h2>
+          </div>
+          <button class="icon-button" id="closeLesson" aria-label="Close lesson">X</button>
+        </header>
+
+        <div class="progress-track" aria-label="Lesson progress">
+          <span id="lessonProgress"></span>
+        </div>
+
+        <div class="exercise-area" id="exerciseArea"></div>
+
+        <footer class="answer-footer">
+          <div class="feedback" id="feedbackBox">Choose an answer.</div>
+          <button class="primary-button" id="checkButton">Check</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="guideDialog" class="lesson-dialog">
+      <div class="lesson-modal guide-modal">
+        <header class="lesson-header">
+          <div>
+            <p class="eyebrow">Guidebook</p>
+            <h2 id="guideTitle">Lesson Notes</h2>
+          </div>
+          <button class="icon-button" id="closeGuide" aria-label="Close guidebook">X</button>
+        </header>
+        <div id="guideContent" class="guide-content"></div>
+      </div>
+    </dialog>
+
+    <script src="lessons.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
